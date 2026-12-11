@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Book Library</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>My Book Library</h1>
+    <button id="add-button">Add book</button>
+  </header>
+
+  <p class="stats">
+    Books: <strong id="stat-total">0</strong> |
+    To read: <strong id="stat-to_read">0</strong> |
+    Reading: <strong id="stat-reading">0</strong> |
+    Finished: <strong id="stat-finished">0</strong> |
+    Average rating: <strong id="stat-average_rating">-</strong>
+  </p>
+
+  <form id="filters">
+    <input type="search" name="search" placeholder="Search books..." aria-label="Search">
+    <select name="status" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <option value="to_read">To read</option>
+      <option value="reading">Reading</option>
+      <option value="finished">Finished</option>
+    </select>
+    <select name="genre" aria-label="Filter by genre">
+      <option value="">All genres</option>
+    </select>
+    <select name="min_rating" aria-label="Filter by rating">
+      <option value="0">Any rating</option>
+      <option value="5">5 stars</option>
+      <option value="4">4+ stars</option>
+      <option value="3">3+ stars</option>
+    </select>
+    <select name="sort" aria-label="Sort by">
+      <option value="newest">Newest added</option>
+      <option value="title">Title</option>
+      <option value="author">Author</option>
+      <option value="rating">Rating</option>
+      <option value="year">Year</option>
+    </select>
+  </form>
+
+  <p id="message"></p>
+  <div id="books"></div>
+
+  <dialog id="book-dialog">
+    <form id="book-form">
+      <h2 id="dialog-title">Add book</h2>
+      <label>Title <input name="title" required maxlength="200"></label>
+      <label>Author <input name="author" required maxlength="200"></label>
+      <label>Genre <input name="genre" maxlength="60"></label>
+      <label>Year <input name="year" type="number" min="1" max="2100"></label>
+      <label>Status
+        <select name="status">
+          <option value="to_read">To read</option>
+          <option value="reading">Reading</option>
+          <option value="finished">Finished</option>
+        </select>
+      </label>
+      <label>Rating
+        <select name="rating">
+          <option value="">Not rated</option>
+          <option value="5">5</option>
+          <option value="4">4</option>
+          <option value="3">3</option>
+          <option value="2">2</option>
+          <option value="1">1</option>
+        </select>
+      </label>
+      <label>Review <textarea name="review" rows="4" maxlength="5000"></textarea></label>
+      <p id="form-error" class="error"></p>
+      <button type="submit">Save</button>
+      <button type="button" id="cancel-button">Cancel</button>
+    </form>
+  </dialog>
+
+  <template id="book-template">
+    <div class="book">
+      <h3></h3>
+      <p class="author"></p>
+      <p class="details"></p>
+      <p class="rating"></p>
+      <p class="review"></p>
+      <select class="status" aria-label="Reading status">
+        <option value="to_read">To read</option>
+        <option value="reading">Reading</option>
+        <option value="finished">Finished</option>
+      </select>
+      <button class="edit">Edit</button>
+      <button class="delete">Delete</button>
+    </div>
+  </template>
+</body>
+</html>

@@ -1,0 +1,62 @@
+body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+input, select, textarea, button {
+  font: inherit;
+  padding: 6px;
+}
+
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.book {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.book h3 { margin-top: 0; }
+.rating { color: #b8860b; }
+.error { color: #b00020; }
+
+dialog {
+  width: 90%;
+  max-width: 400px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+#book-form label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+#book-form input,
+#book-form select,
+#book-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
